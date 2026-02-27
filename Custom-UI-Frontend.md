@@ -4,15 +4,15 @@ First, the binaries **must be installed** in `/usr/lib/passkeyd/`, and ensure th
 
 Next, navigate to `/etc/passkeyd.conf` and configure the following:
 
-* `passkeyd-enroll=your_binary_name`
-* `passkeyd-select=your_binary_name`
-* `passkeyd-selection=your_binary_name`
+* `FRONT_ENROLL=your_binary_name`
+* `FRONT_SELECT=your_binary_name`
+* `FRONT_SELECTION=your_binary_name`
 
 Note that these options accept the **name** of the binary, not the full path, so be careful when specifying them.
 
-* `passkeyd-select` is invoked to select a passkey, and a password window must also be included here.
-* `passkeyd-enroll` is invoked to request user permissions for creating a passkey.
-* `passkeyd-selection` is invoked to verify the presence of the user.
+* `FRONT_SELECT` is invoked to select a passkey, and a password window must also be included here.
+* `FRONT_ENROLL` is invoked to request user permissions for creating a passkey.
+* `FRONT_SELECTION` is invoked to verify the presence of the user.
 
 A simple `passkeyd-enroll` UI as an example is shown in the end of the page
 
