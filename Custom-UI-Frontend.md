@@ -22,11 +22,11 @@ For theming, place the theme file under `/usr/share/passkeyd/your_custom_gui_nam
 
 For a simple implementation example, scroll to the [bottom](#custom-passkeyd-frontend-implementation-example) of this wiki page.
 
-### Communication Protocol
+## Communication Protocol
 
 The communication between `passkeyd` and its UI is done through **standard input/output (stdin/stdout)** and **exit codes**. Since the GUI runs with **user privileges**, this simplifies communication with the higher-privilege `passkeyd`.
 
-### UI Invocation
+## UI Invocation
 
 The Rust code posted below is a UI spawner. The GUI is spawned under (with the same privileges as) a configured user, whose UID is defined in `/etc/passkeyd.conf`. It executes the GUI binaries via systemd-run.
 
