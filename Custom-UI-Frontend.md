@@ -14,8 +14,6 @@ Note that these options accept the **name** of the binary, not the full path, so
 * `FRONT_ENROLL` is invoked to request user permissions for creating a passkey.
 * `FRONT_SELECTION` is invoked to verify the presence of the user.
 
-A simple `passkeyd-enroll` UI as an example is shown in the end of the page
-
 For reference, refer to [Issue #1](https://github.com/bjn7/passkeyd/issues/1) or [Issue #2](https://github.com/bjn7/passkeyd/issues/2) for the relevant GUI dialogs.
 
 For theming, place the theme file under `/usr/share/passkeyd/your_custom_gui_name.conf`. The format is up to you, as it’s for your own reference.
