@@ -1,5 +1,7 @@
 ## Installation of Custom GUI Binaries
 
+> This is outdated now.
+
 First, the binaries **must be installed** in `/usr/lib/passkeyd/`, and ensure that the binaries have write access only for the root user.
 
 Next, navigate to `/etc/passkeyd.conf` and configure the following:
