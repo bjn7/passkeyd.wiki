@@ -1,97 +1,45 @@
-# Passkey D-Bus Interface
-
 ## Overview
 
-This interface provides an API for handling passkey authentication requests between browsers and users.
+Provides a D-Bus API for handling passkey authentication and registration requests between browsers and users.
 
-## Interface
+## Interfaces
 
-### Signal: PasskeydInvocation
+### `org.passkeyd.Manager`
 
-Emitted when a passkey authentication request is received.
-
-**Signature:**
+**Method:** **`ClaimNext`**
 
 ```text
-PasskeydInvocation(u pd)
+ClaimNext() -> ...
 ```
 
-| Argument | Type | Description |
-| --- | --- | --- |
-| `pd` | `u` (uint32) | Passkey descriptor associated with invocation. |
-
-### Method: claim
-
-Claims ownership of a passkey invocation.
-
-**Signature:**
+**Signals:**
 
 ```text
-claim(u pd) → b success
+AssertionRequested(o path)
+RegistrationRequested(o path)
+RequestClosed(o path, s reason)
 ```
 
-| Argument | Type | Description |
-| --- | --- | --- |
-| `pd` | `u` (uint32) | Passkey descriptor. |
-| `success` | `b` (boolean) | Whether the invocation was successfully claimed. |
+### `org.passkeyd.Assertion`
 
-**Permission:** No root privileges required.
+- `Read() -> (s site, a(sss) accounts)`
+- `Authorize(u index) -> ...`
+- `Deny() → ...`
 
-### Method: read
+### `org.passkeyd.Registration`
 
-Read the associated site domain and accounts.
+- `Read() -> ...`
+- `Authorize() -> ...`
+- `Deny() -> ...`
 
-**Signature:**
+## Permissions
 
-```text
-read(u pd) → (s site, a(sss) accounts)
-```
-
-| Argument | Type | Description |
-| --- | --- | --- |
-| `pd` | `u` (uint32) | Passkey descriptor. |
-| `site` | `s` (string) | site domain. |
-| `accounts` | `a(sss)` | Array of available accounts. |
-
-Each account contains:
-
-| Member | Type | Description |
-| --- | --- | --- |
-| `name` | `s` (string) | display name (optional) |
-| `username` | `s` (string) | username (optional) |
-| `id` | `s` (string) | id |
-
-**Permission:** No root privileges required.
-
-### Method: authorize
-
-Authorizes a passkey authentication request.
-
-**Signature:**
-
-```text
-authorize(u pd, u index) → ()
-```
-
-| Argument | Type | Description |
-| --- | --- | --- |
-| `pd` | `u` (uint32) | Passkey descriptor. |
-| `index` | `u` (uint32) | Zero-based index of the selected account in the array returned by `read`. |
-
-**Permission:** Requires root privileges.
-
-### Method: deny
-
-Denies a passkey authentication request.
-
-**Signature:**
-
-```text
-deny(u pd) → ()
-```
-
-| Argument | Type | Description |
-| --- | --- | --- |
-| `pd` | `u` (uint32) | Passkey descriptor to deny. |
-
-**Permission:** No root privileges required.
+| Method | Root privilege |
+| --- | --- |
+| `ClaimNext()` | No |
+| `Assertion.Read()` | No |
+| `Assertion.Authorize()` | Yes |
+| `Assertion.Deny()` | No |
+| `Registration.Read()` | No |
+| `Registration.Authorize()` | No |
+| `Registration.Deny()` | No |
