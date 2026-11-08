@@ -6,13 +6,14 @@ Provides a D-Bus API for handling passkey authentication and registration reques
 
 ### `org.passkeyd.Manager`
 
-**Method:** **`ClaimNext`**
+**Methods:**
 
 ```text
-ClaimNext() -> ...
-```
+Register()   -> ...
+Unregister() -> ...
+````
 
-**Signals:**
+Signals:
 
 ```text
 AssertionRequested(o path)
@@ -21,25 +22,37 @@ RequestClosed(o path, s reason)
 ```
 
 ### `org.passkeyd.Assertion`
+Methods:
 
-- `Read() -> (s site, a(sss) accounts)`
-- `Authorize(u index) -> ...`
-- `Deny() → ...`
+```text
+Read()             -> ...
+KeepAlive()        -> ...
+Authorize(u index) -> ...
+Deny()             -> ...
+```
 
 ### `org.passkeyd.Registration`
 
-- `Read() -> ...`
-- `Authorize() -> ...`
-- `Deny() -> ...`
+Methods:
+
+```text
+Read()      -> ...
+KeepAlive() -> ...
+Authorize() -> ...
+Deny()      -> ...
+```
 
 ## Permissions
 
 | Method | Root privilege |
 | --- | --- |
-| `ClaimNext()` | No |
+| `Manager.Register()` | No |
+| `Manager.Unregister()` | No |
 | `Assertion.Read()` | No |
-| `Assertion.Authorize()` | Yes |
+| `Assertion.KeepAlive()` | No |
+| `Assertion.Authorize(u index)` | Yes |
 | `Assertion.Deny()` | No |
 | `Registration.Read()` | No |
+| `Registration.KeepAlive()` | No |
 | `Registration.Authorize()` | No |
 | `Registration.Deny()` | No |
